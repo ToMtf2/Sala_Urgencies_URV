@@ -184,4 +184,17 @@ public class SalaEspera implements Serializable {
      */
     
     public Pacient getPacient(int index) { return pacients[index]; }
+
+
+public boolean assignarUrgenciaPacient(String nomCercat) {
+    for (Pacient p : pacients) { // Canvia 'llistaPacients' pel nom real de la teva llista (p.ex. 'pacients' o similar)
+        if (p.getNom().equalsIgnoreCase(nomCercat)) {
+            // Calculem la urgència base i els punts addicionals de la subclasse
+            p.calcularUrgenciaBase();
+            p.calcularPuntsAddicionals();
+            return true; // Trobat i urgència calculada/assignada
+        }
+    }
+    return false; // No s'ha trobat cap pacient amb aquest nom
+}
 }

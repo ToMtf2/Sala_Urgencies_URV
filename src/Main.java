@@ -1,6 +1,8 @@
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -20,36 +22,27 @@ public interface Main {
     static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         SalaEspera sala = null;
-File fitxer = new File("sala_urgencies.ser");
-
-if (fitxer.exists()) {
-    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fitxer))) {
-        sala = (SalaEspera) ois.readObject();
-        System.out.println("-> S'ha carregat la sala d'espera des del fitxer.");
-    } catch (Exception e) {
-        System.out.println("Error al carregar el fitxer, s'inicia una sala nova: " + e.getMessage());
         sala = new SalaEspera();
-    }
-} else {
-    sala = new SalaEspera();
-}
         int opcio = 0;
-
         do {
-            System.out.println("  GESTIO SALA D'ESPERA");
-            System.out.println("1. Afegir un nou pacient");
-            System.out.println("2. Incrementar el grau d'urgencia a tothom");
-            System.out.println("3. Atendre el pacient mes urgent");
-            System.out.println("4. Mostrar tots els pacients");
-            System.out.println("5. Sortir");
-            System.out.print("Tria una opcio: ");
+            System.out.println("\n--- GESTIO SALA D'ESPERA D'URGÈNCIES ---");
+            System.out.println("1. Afegir un nou pacient (arribada)");
+            System.out.println("2. Assignar grau d'urgència (cribratge)");
+            System.out.println("3. Incrementar el grau d'urgència a tothom");
+            System.out.println("4. Atendre el pacient més urgent");
+            System.out.println("5. Guardar/Carregar informació (Serialitzat)");
+            System.out.println("6. Carregar pacients des d'un fitxer de text");
+            System.out.println("7. Mostrar tots els pacients");
+            System.out.println("8. Consultes");
+            System.out.println("9. Sortir");
+            System.out.print("Tria una opció: ");
 
             try {
                 opcio = scanner.nextInt();
                 scanner.nextLine();
 
                 switch (opcio) {
-                    case 1:
+                    case 1: // Afegir un nou pacient (arribada)
                         System.out.print("Nom del pacient: ");
                         String nom = scanner.nextLine();
                         System.out.print("Edat: ");
@@ -97,14 +90,28 @@ if (fitxer.exists()) {
                         }
                         break;
 
-                    case 2:
-                        System.out.print("Introdueix els punts a sumar a tothom: ");
-                        double punts = scanner.nextDouble();
-                        sala.incrementarUrgencia(punts);
-                        System.out.println("S'han actualitzat els graus d'urgència.");
+                    case 2: // Assignar grau d'urgència (cribratge)
+                        System.out.print("Introdueix el nom del pacient per al cribratge: ");
+                        String nomCribratge = scanner.nextLine();
+                        
+                        // Assegura't de tenir un mètode a SalaEspera per assignar urgència per nom o referència
+                        boolean assignat = sala.assignarUrgenciaPacient(nomCribratge);
+                        if (assignat) {
+                            System.out.println("Grau d'urgència assignat correctament.");
+                        } else {
+                            System.out.println("No s'ha trobat cap pacient amb aquest nom.");
+                        }
                         break;
 
-                    case 3:
+                    case 3: // Incrementar el grau d'urgència a tothom
+                        System.out.print("Introdueix els punts a sumar a tothom: ");
+                        double punts = scanner.nextDouble();
+                        scanner.nextLine();
+                        sala.incrementarUrgencia(punts);
+                        System.out.println("S'han actualitzat els graus d'urgència de tothom.");
+                        break;
+
+                    case 4: // Atendre el pacient més urgent
                         Pacient ates = sala.treurePacientMesUrgent();
                         if (ates != null) {
                             System.out.println("--> Pacient derivat a tractament: " + ates);
@@ -116,19 +123,85 @@ if (fitxer.exists()) {
                         }
                         break;
 
-                    case 4:
+                    case 5: // Guardar/Carregar informació (Serialitzat)
+                        int opcioSer = 0;
+                         do {
+                         System.out.println("\n--- MENÚ SERIALITZACIÓ ---");
+                        System.out.println("1. Guardar estat actual al fitxer");
+                        System.out.println("2. Carregar estat des del fitxer");
+                        System.out.println("3. Tornar al menú principal");
+                        System.out.print("Tria una opció: ");
+                        opcioSer = scanner.nextInt();
+                        scanner.nextLine(); // Neteja buffer
+
+                        switch (opcioSer) {
+                            case 1: // Guardar
+                                try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("sala_urgencies.ser"))) {
+                                    oos.writeObject(sala);
+                                    System.out.println("Estat de la sala guardat correctament a 'sala_urgencies.ser'.");
+                                } catch (IOException e) {
+                                    System.out.println("Error al guardar les dades: " + e.getMessage());
+                               }
+                                break;
+
+                            case 2: // Carregar
+                                File fitxer = new File("sala_urgencies.ser");
+                                    if (fitxer.exists()) {
+                                        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fitxer))) {
+                                            sala = (SalaEspera) ois.readObject();
+                                            System.out.println("S'ha carregat la sala d'espera correctament des del fitxer.");
+                                        } catch (Exception e) {
+                                            System.out.println("Error al carregar el fitxer: " + e.getMessage());
+                                        }
+                                        } else {
+                                            System.out.println("No existeix cap fitxer 'sala_urgencies.ser' previ.");
+                                        }
+                                        break;
+
+                            case 3:
+                                System.out.println("Tornant al menú principal...");
+                            break;
+
+                            default:
+                                System.out.println("Opció no vàlida.");
+                            }
+                            } while (opcioSer != 3);
+                                break;
+
+                    case 6: // Carregar pacients des d'un fitxer de text
+                        System.out.print("Introdueix el nom del fitxer de text (ex: pacients.txt): ");
+                        String nomFitxerText = scanner.nextLine();
+                        try (BufferedReader br = new BufferedReader(new FileReader(nomFitxerText))) {
+                            String linia;
+                            while ((linia = br.readLine()) != null) {
+                                // Lògica per processar la línia i afegir el pacient a la sala
+                            }
+                            System.out.println("Pacients carregats des del fitxer de text.");
+                        } catch (IOException e) {
+                            System.out.println("Error en llegir el fitxer: " + e.getMessage());
+                        }
+                        break;
+
+                    case 7: // Mostrar tots els pacients
                         sala.mostrarTots();
                         break;
 
-                    case 5:
-                        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("sala_urgencies.ser"))) {
-                            oos.writeObject(sala);
-                            System.out.println("Estat de la sala guardat correctament a 'sala_urgencies.ser'.");
-                        } catch (IOException e) {
-                            System.out.println("Error al guardar les dades: " + e.getMessage());
-                        }
+                    case 8: // Consultes
+                        System.out.println("\n--- CONSULTES ---");
+                        System.out.println("1. Quants pacients hi ha d'una certa especialitat?");
+                        System.out.println("2. Grau d'urgència més alt d'una especialitat");
+                        System.out.println("3. Quants pacients amb al·lèrgies?");
+                        System.out.println("4. Quantes dones amb diabetis gestacional?");
+                        System.out.print("Tria una opció de consulta: ");
+                        int opcioConsulta = scanner.nextInt();
+                        scanner.nextLine();
+                        // Implementa aquí les crides als mètodes de consulta de la sala
+                        break;
+
+                    case 9: // Sortir
                         System.out.println("Sortint de l'aplicació...");
                         break;
+
                     default:
                         System.out.println("Opció no vàlida. Torna-ho a provar.");
                 }
@@ -138,7 +211,7 @@ if (fitxer.exists()) {
                 System.out.println("Error en introduir les dades: " + e.getMessage());
                 scanner.nextLine(); // Neteja buffer en cas d'error de format
             }
-        } while (opcio != 5);
+        } while (opcio != 9);
 
         scanner.close();
     }

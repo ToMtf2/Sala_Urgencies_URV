@@ -1,0 +1,1 @@
+[Altres] Nom: a, Edat: 45, Al·lèrgia: Sí, Grau Urgència: 2,25, Explicació: a

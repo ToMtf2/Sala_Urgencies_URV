@@ -7,13 +7,13 @@ public abstract class Pacient implements Serializable {
     private int edat;
     private boolean teAlergia;
     private double grauUrgencia;
+ //  private int id;
 
 
     public Pacient(String nom, int edat, boolean teAlergia) {
         this.nom = nom;
         this.edat = edat;
         this.teAlergia = teAlergia;
-        calcularUrgenciaBase();
     }
 
 
