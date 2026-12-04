@@ -1,4 +1,10 @@
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
@@ -13,7 +19,20 @@ import pacients.Traumatologia;
 public interface Main {
     static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        SalaEspera sala = new SalaEspera();
+        SalaEspera sala = null;
+File fitxer = new File("sala_urgencies.ser");
+
+if (fitxer.exists()) {
+    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fitxer))) {
+        sala = (SalaEspera) ois.readObject();
+        System.out.println("-> S'ha carregat la sala d'espera des del fitxer.");
+    } catch (Exception e) {
+        System.out.println("Error al carregar el fitxer, s'inicia una sala nova: " + e.getMessage());
+        sala = new SalaEspera();
+    }
+} else {
+    sala = new SalaEspera();
+}
         int opcio = 0;
 
         do {
@@ -102,9 +121,14 @@ public interface Main {
                         break;
 
                     case 5:
+                        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("sala_urgencies.ser"))) {
+                            oos.writeObject(sala);
+                            System.out.println("Estat de la sala guardat correctament a 'sala_urgencies.ser'.");
+                        } catch (IOException e) {
+                            System.out.println("Error al guardar les dades: " + e.getMessage());
+                        }
                         System.out.println("Sortint de l'aplicació...");
                         break;
-
                     default:
                         System.out.println("Opció no vàlida. Torna-ho a provar.");
                 }
