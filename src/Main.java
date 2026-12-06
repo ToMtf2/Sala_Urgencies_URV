@@ -19,7 +19,7 @@ import pacients.Pacient;
 import pacients.Traumatologia;
 
 public interface Main {
-    static void main(String[] args) {
+    static void main(String[] args) throws NumberFormatException {
         Scanner scanner = new Scanner(System.in);
         SalaEspera sala = null;
         sala = new SalaEspera();
@@ -94,7 +94,7 @@ public interface Main {
                         System.out.print("Introdueix el nom del pacient per al cribratge: ");
                         String nomCribratge = scanner.nextLine();
                         
-                        // Assegura't de tenir un mètode a SalaEspera per assignar urgència per nom o referència
+
                         boolean assignat = sala.assignarUrgenciaPacient(nomCribratge);
                         if (assignat) {
                             System.out.println("Grau d'urgència assignat correctament.");
@@ -169,18 +169,36 @@ public interface Main {
                                 break;
 
                     case 6: // Carregar pacients des d'un fitxer de text
-                        System.out.print("Introdueix el nom del fitxer de text (ex: pacients.txt): ");
-                        String nomFitxerText = scanner.nextLine();
-                        try (BufferedReader br = new BufferedReader(new FileReader(nomFitxerText))) {
-                            String linia;
-                            while ((linia = br.readLine()) != null) {
-                                // Lògica per processar la línia i afegir el pacient a la sala
-                            }
-                            System.out.println("Pacients carregats des del fitxer de text.");
-                        } catch (IOException e) {
-                            System.out.println("Error en llegir el fitxer: " + e.getMessage());
-                        }
-                        break;
+    System.out.print("Introdueix el nom del fitxer de text (ex: pacients.txt): ");
+    String nomFitxerText = scanner.nextLine();
+    
+    int comptador = 0;
+    try (BufferedReader br = new BufferedReader(new FileReader(nomFitxerText))) {
+        String linia;
+        while ((linia = br.readLine()) != null) {
+            // Opcional: ignorar línies buides o espais en blanc
+            if (linia.trim().isEmpty()) {
+                continue; 
+            }
+            
+            try {
+                // Creem el pacient utilitzant el teu mètode estàtic
+                Pacient p1 = SalaEspera.crearDesDeLinia(linia);
+                
+                // Afegim el pacient a la sala d'espera (canvia 'salaEspera' pel nom 
+                // de la teva instància si es diu diferent)
+                sala.afegirPacient(p1); // O el mètode que tinguis per guardar-los
+                
+                comptador++;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Avís: S'ha ignorat una línia errònia. Motiu: " + e.getMessage());
+            }
+        }
+        System.out.println("S'han carregat " + comptador + " pacients correctament des del fitxer.");
+    } catch (IOException e) {
+        System.out.println("Error en llegir el fitxer: " + e.getMessage());
+    }
+    break;
 
                     case 7: // Mostrar tots els pacients
                         sala.mostrarTots();

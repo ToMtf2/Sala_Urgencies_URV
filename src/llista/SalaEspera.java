@@ -3,6 +3,8 @@ import java.io.Serializable;
 
 import pacients.Cardiologia;
 import pacients.Ginecologia;
+import pacients.Traumatologia;
+import pacients.Altres;       
 import pacients.Pacient;
 
 /**
@@ -185,7 +187,6 @@ public class SalaEspera implements Serializable {
     
     public Pacient getPacient(int index) { return pacients[index]; }
 
-
 public boolean assignarUrgenciaPacient(String nomCercat) {
     for (Pacient p : pacients) { // Canvia 'llistaPacients' pel nom real de la teva llista (p.ex. 'pacients' o similar)
         if (p.getNom().equalsIgnoreCase(nomCercat)) {
@@ -196,5 +197,40 @@ public boolean assignarUrgenciaPacient(String nomCercat) {
         }
     }
     return false; // No s'ha trobat cap pacient amb aquest nom
+}
+
+
+
+public static Pacient crearDesDeLinia(String linia) {
+        String[] camps = linia.split(";");
+        if (camps.length < 5) {
+            throw new IllegalArgumentException("falten camps");
+        }
+        String tipus = camps[0].trim().toUpperCase();
+        String nom = camps[1].trim();
+        int edat = Integer.parseInt(camps[2].trim());
+        boolean alergia = llegirBoolea(camps[3]);
+
+        switch (tipus) {
+            case "GINECOLOGIA":
+                if (camps.length < 6) {
+                    throw new IllegalArgumentException("falten camps de ginecologia");
+                }
+                return new Ginecologia(nom, edat, alergia, llegirBoolea(camps[4]), llegirBoolea(camps[5]));
+            case "TRAUMATOLOGIA":
+                return new Traumatologia(nom, edat, alergia, camps[4].trim());
+            case "CARDIOLOGIA":
+                return new Cardiologia(nom, edat, alergia, Integer.parseInt(camps[4].trim()));
+            case "ALTRES":
+                return new Altres(nom, edat, alergia, camps[4].trim());
+            default:
+                throw new IllegalArgumentException("tipus desconegut: " + camps[0].trim());
+        }
+    }
+
+    private static boolean llegirBoolea(String text) {
+    if (text == null) return false;
+    String net = text.trim().toLowerCase();
+    return net.equals("true") || net.equals("si") || net.equals("sí") || net.equals("1");
 }
 }

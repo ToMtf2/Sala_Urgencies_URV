@@ -7,7 +7,7 @@ public abstract class Pacient implements Serializable {
     private int edat;
     private boolean teAlergia;
     private double grauUrgencia;
- //  private int id;
+    private int id;
 
 
     public Pacient(String nom, int edat, boolean teAlergia) {
@@ -34,6 +34,6 @@ public abstract class Pacient implements Serializable {
 
     @Override
     public String toString() {
-        return "Nom: " + nom + ", Edat: " + edat + ", Al·lèrgia: " + (teAlergia ? "Sí" : "No") + ", Grau Urgència: " + String.format("%.2f", grauUrgencia);
+        return "Id: " + id + "Nom: " + nom + ", Edat: " + edat + ", Al·lèrgia: " + (teAlergia ? "Sí" : "No") + ", Grau Urgència: " + String.format("%.2f", grauUrgencia);
     }
 }

@@ -1,0 +1,5 @@
+GINECOLOGIA;Maria Garcia;34;true;false;true
+TRAUMATOLOGIA; Joan Puig; 45; false; Canell trencat
+CARDIOLOGIA; Anna Marti; 62; true; 120
+ALTRES; Pere Sala; 28; false; Revisió general
+GINECOLOGIA; Carme Vila; 29; false; true; false
