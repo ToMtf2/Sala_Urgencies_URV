@@ -204,7 +204,7 @@ public interface Main {
                         sala.mostrarTots();
                         break;
 
-                    case 8: // Consultes
+                   case 8: // Consultes
                         System.out.println("\n--- CONSULTES ---");
                         System.out.println("1. Quants pacients hi ha d'una certa especialitat?");
                         System.out.println("2. Grau d'urgència més alt d'una especialitat");
@@ -213,7 +213,39 @@ public interface Main {
                         System.out.print("Tria una opció de consulta: ");
                         int opcioConsulta = scanner.nextInt();
                         scanner.nextLine();
-                        // Implementa aquí les crides als mètodes de consulta de la sala
+
+                        switch (opcioConsulta) {
+                            case 1:
+                                System.out.print("Introdueix l'especialitat (Ginecologia, Traumatologia, Cardiologia, Altres): ");
+                                String espComptar = scanner.nextLine().trim();
+                                int totalEsp = sala.comptarEspecialitat(espComptar);
+                                System.out.println("Hi ha " + totalEsp + " pacients de l'especialitat " + espComptar + ".");
+                                break;
+
+                            case 2:
+                                System.out.print("Introdueix l'especialitat (Ginecologia, Traumatologia, Cardiologia, Altres): ");
+                                String espMax = scanner.nextLine().trim();
+                                double grauMax = sala.getGrauMaximEspecialitat(espMax);
+                                if (grauMax == -1) {
+                                    System.out.println("No hi ha cap pacient d'aquesta especialitat a la sala.");
+                                } else {
+                                    System.out.println("El grau d'urgència més alt a " + espMax + " és: " + grauMax);
+                                }
+                                break;
+
+                            case 3:
+                                int alergics = sala.comptarAlergics();
+                                System.out.println("Hi ha " + alergics + " pacients amb al·lèrgies.");
+                                break;
+
+                            case 4:
+                                int diabetis = sala.comptarDiabetisGestacional();
+                                System.out.println("Hi ha " + diabetis + " dones amb diabetis gestacional.");
+                                break;
+
+                            default:
+                                System.out.println("Opció de consulta no vàlida.");
+                        }
                         break;
 
                     case 9: // Sortir
