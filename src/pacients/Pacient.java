@@ -32,6 +32,8 @@ public abstract class Pacient implements Serializable {
         this.grauUrgencia = grauUrgencia;
     }
 
+    public abstract Pacient copiar();
+
     @Override
     public String toString() {
         return "Id: " + id + "Nom: " + nom + ", Edat: " + edat + ", Al·lèrgia: " + (teAlergia ? "Sí" : "No") + ", Grau Urgència: " + String.format("%.2f", grauUrgencia);

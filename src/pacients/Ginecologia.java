@@ -20,6 +20,16 @@ public class Ginecologia extends Pacient {
 
     public boolean isDiabetisGestacional() { return diabetisGestacional; }
 
+    public boolean isPrimerFill() { return primerFill; }
+
+    @Override
+public Pacient copiar() {
+    Ginecologia copia = new Ginecologia(this.getNom(), this.getEdat(), this.isTeAlergia(), 
+                                       this.isPrimerFill(), this.isDiabetisGestacional());
+    copia.setGrauUrgencia(this.getGrauUrgencia()); // Copiar també el grau d'urgència actual
+    return copia;
+}
+
     @Override
     public String toString() {
         return "[Ginecologia] " + super.toString() + ", Primer fill: " + primerFill + ", Diabetis gestacional: " + diabetisGestacional;

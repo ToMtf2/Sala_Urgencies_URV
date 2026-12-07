@@ -13,6 +13,15 @@ public class Traumatologia extends Pacient {
         // Traumatologia no afegeix punts extres segons l'enunciat
     }
 
+    public String getZona(){return zonaCos;}
+
+@Override
+public Pacient copiar() {
+    Traumatologia copia = new Traumatologia(this.getNom(), this.getEdat(), this.isTeAlergia(), this.getZona());
+    copia.setGrauUrgencia(this.getGrauUrgencia());
+    return copia;
+}
+
     @Override
     public String toString() {
         return "[Traumatologia] " + super.toString() + ", Zona del cos: " + zonaCos;

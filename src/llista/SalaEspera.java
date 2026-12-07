@@ -185,7 +185,12 @@ public class SalaEspera implements Serializable {
      * @return el pacient d'aquesta posició
      */
     
-    public Pacient getPacient(int index) { return pacients[index]; }
+    public Pacient getPacient(int index) { 
+        if (index < 0 || index >= quantitat || pacients[index] == null) {
+            return null;
+        }
+        return pacients[index].copiar();
+    }
 
 public boolean assignarUrgenciaPacient(String nomCercat) {
     for (Pacient p : pacients) { // Canvia 'llistaPacients' pel nom real de la teva llista (p.ex. 'pacients' o similar)
@@ -233,4 +238,27 @@ public static Pacient crearDesDeLinia(String linia) {
     String net = text.trim().toLowerCase();
     return net.equals("true") || net.equals("si") || net.equals("sí") || net.equals("1");
 }
+/**
+     * Constructor de còpia (còpia profunda de la sala d'espera).
+     * Duplica tant l'array com cadascun dels pacients continguts.
+     * @param altra Sala d'espera que es vol copiar
+     */
+    public SalaEspera(SalaEspera altra) {
+        this.quantitat = altra.quantitat;
+        this.pacients = new Pacient[CAPACITAT_MAXIMA];
+        for (int i = 0; i < altra.quantitat; i++) {
+            if (altra.pacients[i] != null) {
+                // Es fa una còpia del pacient (requereix un mètode copiar() a Pacient)
+                this.pacients[i] = altra.pacients[i].copiar();
+            }
+        }
+    }
+
+    /**
+     * Mètode de còpia que retorna una nova instància independent de la sala d'espera.
+     * @return Una nova SalaEspera amb una còpia exacta i profunda dels seus elements.
+     */
+    public SalaEspera copiar() {
+        return new SalaEspera(this);
+    }
 }

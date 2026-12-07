@@ -13,6 +13,15 @@ public class Altres extends Pacient {
         // Sense punts addicionals
     }
 
+    public String getexplicacio(){return explicacio;}
+
+@Override
+public Pacient copiar() {
+    Altres copia = new Altres(this.getNom(), this.getEdat(), this.isTeAlergia(), this.getexplicacio());
+    copia.setGrauUrgencia(this.getGrauUrgencia());
+    return copia;
+}
+
     @Override
     public String toString() {
         return "[Altres] " + super.toString() + ", Explicació: " + explicacio;

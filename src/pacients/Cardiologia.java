@@ -16,6 +16,11 @@ public class Cardiologia extends Pacient {
 
     public int getMinutsSimptomes() { return minutsSimptomes; }
 
+@Override
+public Pacient copiar() {
+    return new Cardiologia(this.getNom(), this.getEdat(), this.isTeAlergia(), this.getMinutsSimptomes());
+}
+
     @Override
     public String toString() {
         return "[Cardiologia] " + super.toString() + ", Minuts símptomes: " + minutsSimptomes;
