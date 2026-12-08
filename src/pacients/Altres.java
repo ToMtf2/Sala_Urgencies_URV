@@ -10,15 +10,15 @@ public class Altres extends Pacient {
 
     @Override
     public void calcularPuntsAddicionals() {
-        // Sense punts addicionals
     }
 
     public String getexplicacio(){return explicacio;}
 
 @Override
 public Pacient copiar() {
-    Altres copia = new Altres(this.getNom(), this.getEdat(), this.isTeAlergia(), this.getexplicacio());
-    copia.setGrauUrgencia(this.getGrauUrgencia());
+    Altres copia = new Altres(this.getNom(), this.getEdat(), this.isTeAlergia(),
+                              this.getexplicacio());
+    copia.setId(this.getId());
     return copia;
 }
 

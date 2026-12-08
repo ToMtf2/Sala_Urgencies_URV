@@ -13,17 +13,12 @@ import pacients.Pacient;
  * Les posicions de 0 a quantitat-1 contenen pacients; la resta són buides (null).
  */
 public class SalaEspera implements Serializable {
-    /** Nombre màxim de pacients que caben a la sala. */
     private static final int CAPACITAT_MAXIMA = 30;
-    /** Taula on es guarden els pacients. */
     private Pacient[] pacients;
-    /** Nombre de pacients que hi ha ara mateix a la sala. */
     private int quantitat;
 
-    /**
-     * Constructor: crea una sala d'espera buida amb capacitat per a 30 pacients.
-     */
-    public SalaEspera() {
+     //Crea una sala d'espera buida amb capacitat per a 30 pacients.
+        public SalaEspera() {
         pacients = new Pacient[CAPACITAT_MAXIMA];
         quantitat = 0;
     }
@@ -41,10 +36,8 @@ public class SalaEspera implements Serializable {
         quantitat++;
     }
 
-    /**
-     * Suma els punts indicats al grau d'urgència de tots els pacients de la sala.
-     * @param punts punts que se sumen a cada pacient
-     */
+    
+    //Suma els punts indicats al grau d'urgència de tots els pacients de la sala.
     public void incrementarUrgencia(double punts) {
         for (int i = 0; i < quantitat; i++) {
             pacients[i].setGrauUrgencia(pacients[i].getGrauUrgencia() + punts);
@@ -160,31 +153,23 @@ public class SalaEspera implements Serializable {
         return quants;
     }
 
-    /**
-     * Mostra per pantalla les dades de tots els pacients de la sala, numerats.
-     */
+    //Mostra per pantalla les dades de tots els pacients de la sala, numerats.
     public void mostrarTots() {
         if (quantitat == 0) {
             System.out.println("La sala d'espera està buida.");
             return;
         }
         for (int i = 0; i < quantitat; i++) {
-            System.out.println((i + 1) + ". " + pacients[i]);
+            Pacient copia = pacients[i].copiar();
+            System.out.println((i + 1) + ". " + copia);
         }
     }
 
-    /**
-     * Retorna el nombre de pacients que hi ha a la sala.
-     * @return nombre de pacients de la llista
-     */
+    //Retorna el nombre de pacients que hi ha a la sala.
     public int getQuantitat() { return quantitat; }
 
-    /**
-     * Retorna el pacient d'una posició de la llista.
-     * @param index posició (de 0 a quantitat-1)
-     * @return el pacient d'aquesta posició
-     */
-    
+
+    //Retorna el pacient d'una posició de la llista.
     public Pacient getPacient(int index) { 
         if (index < 0 || index >= quantitat || pacients[index] == null) {
             return null;
@@ -193,15 +178,15 @@ public class SalaEspera implements Serializable {
     }
 
 public boolean assignarUrgenciaPacient(String nomCercat) {
-    for (Pacient p : pacients) { // Canvia 'llistaPacients' pel nom real de la teva llista (p.ex. 'pacients' o similar)
+    for (Pacient p : pacients) { // Canvia 'llistaPacients' pel nom real de la teva llista  o similar)
         if (p.getNom().equalsIgnoreCase(nomCercat)) {
             // Calculem la urgència base i els punts addicionals de la subclasse
             p.calcularUrgenciaBase();
             p.calcularPuntsAddicionals();
-            return true; // Trobat i urgència calculada/assignada
+            return true; 
         }
     }
-    return false; // No s'ha trobat cap pacient amb aquest nom
+    return false; 
 }
 
 
@@ -238,11 +223,8 @@ public static Pacient crearDesDeLinia(String linia) {
     String net = text.trim().toLowerCase();
     return net.equals("true") || net.equals("si") || net.equals("sí") || net.equals("1");
 }
-/**
-     * Constructor de còpia (còpia profunda de la sala d'espera).
-     * Duplica tant l'array com cadascun dels pacients continguts.
-     * @param altra Sala d'espera que es vol copiar
-     */
+
+     // Constructor de còpia.
     public SalaEspera(SalaEspera altra) {
         this.quantitat = altra.quantitat;
         this.pacients = new Pacient[CAPACITAT_MAXIMA];
@@ -254,10 +236,6 @@ public static Pacient crearDesDeLinia(String linia) {
         }
     }
 
-    /**
-     * Mètode de còpia que retorna una nova instància independent de la sala d'espera.
-     * @return Una nova SalaEspera amb una còpia exacta i profunda dels seus elements.
-     */
     public SalaEspera copiar() {
         return new SalaEspera(this);
     }

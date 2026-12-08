@@ -15,12 +15,17 @@ public class Traumatologia extends Pacient {
 
     public String getZona(){return zonaCos;}
 
-@Override
-public Pacient copiar() {
-    Traumatologia copia = new Traumatologia(this.getNom(), this.getEdat(), this.isTeAlergia(), this.getZona());
-    copia.setGrauUrgencia(this.getGrauUrgencia());
-    return copia;
-}
+    @Override
+    public Pacient copiar() {
+        Traumatologia copia = new Traumatologia(
+            this.getNom(),
+            this.getEdat(),
+            this.isTeAlergia(),
+            this.getZona()
+        );
+        copia.setId(this.getId());
+        return copia;
+    }
 
     @Override
     public String toString() {

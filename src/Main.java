@@ -90,7 +90,7 @@ public interface Main {
                         }
                         break;
 
-                    case 2: // Assignar grau d'urgència (cribratge)
+                    case 2: // Assignar grau d'urgència 
                         System.out.print("Introdueix el nom del pacient per al cribratge: ");
                         String nomCribratge = scanner.nextLine();
                         

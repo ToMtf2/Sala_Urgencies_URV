@@ -23,12 +23,11 @@ public class Ginecologia extends Pacient {
     public boolean isPrimerFill() { return primerFill; }
 
     @Override
-public Pacient copiar() {
-    Ginecologia copia = new Ginecologia(this.getNom(), this.getEdat(), this.isTeAlergia(), 
-                                       this.isPrimerFill(), this.isDiabetisGestacional());
-    copia.setGrauUrgencia(this.getGrauUrgencia()); // Copiar també el grau d'urgència actual
-    return copia;
-}
+    public Pacient copiar() {
+        Pacient c = new Ginecologia(getNom(), getEdat(), isTeAlergia(), primerFill, diabetisGestacional);
+        c.setId(getId());
+        return c;
+    }
 
     @Override
     public String toString() {

@@ -3,6 +3,8 @@ import java.io.Serializable;
 
 
 public abstract class Pacient implements Serializable {
+    private static int contadorId = 1;
+
     private String nom;
     private int edat;
     private boolean teAlergia;
@@ -11,11 +13,19 @@ public abstract class Pacient implements Serializable {
 
 
     public Pacient(String nom, int edat, boolean teAlergia) {
+        this.id = contadorId++;
         this.nom = nom;
         this.edat = edat;
         this.teAlergia = teAlergia;
     }
+    
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public void calcularUrgenciaBase() {
         this.grauUrgencia = (double) this.edat / 20.0;

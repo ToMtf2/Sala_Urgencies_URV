@@ -16,10 +16,17 @@ public class Cardiologia extends Pacient {
 
     public int getMinutsSimptomes() { return minutsSimptomes; }
 
-@Override
-public Pacient copiar() {
-    return new Cardiologia(this.getNom(), this.getEdat(), this.isTeAlergia(), this.getMinutsSimptomes());
-}
+    @Override
+    public Pacient copiar() {
+        Cardiologia copia = new Cardiologia(
+            this.getNom(),
+            this.getEdat(),
+            this.isTeAlergia(),
+            this.getMinutsSimptomes()
+        );
+        copia.setId(this.getId());
+        return copia;
+    }
 
     @Override
     public String toString() {
